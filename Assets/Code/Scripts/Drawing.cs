@@ -1,5 +1,6 @@
 using System.Numerics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Drawing : MonoBehaviour
 {
@@ -11,20 +12,30 @@ public class Drawing : MonoBehaviour
     private void Start()
     {
         line = GetComponent<LineRenderer>();
+        line.positionCount = 1;
         previousPosition = transform.position;
     }
 
     private void Update()
     {
-        if(Input.GetMouseButton(0))
+        if(Mouse.current.leftButton.isPressed)
         {
-            UnityEngine.Vector3 currentPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            UnityEngine.Vector3 currentPosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             currentPosition.z = 0f;
 
             if (UnityEngine.Vector3.Distance(currentPosition, previousPosition) > minDistance)
             {
-                line.positionCount++;
-                line.SetPosition(line.positionCount -1, currentPosition);
+
+                if (previousPosition == transform.position)
+                {
+                    line.SetPosition(0, currentPosition);
+                }
+                else
+                {
+                    line.positionCount++;
+                    line.SetPosition(line.positionCount -1, currentPosition);
+                }
+
                 previousPosition = currentPosition;
             }
         }
