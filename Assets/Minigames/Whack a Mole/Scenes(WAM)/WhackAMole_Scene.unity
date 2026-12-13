@@ -499,7 +499,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e199161ac429454f926344ac3e3ac0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WAM_GameManager
-  roundDuration: 20
+  roundDuration: 10
   targetScore: 150
 --- !u!1 &711864081
 GameObject:

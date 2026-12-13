@@ -188,10 +188,11 @@ MonoBehaviour:
   SideKick_PopUp: {fileID: 8826089559174746573, guid: 4ab7e580bf59fa34c857bf3acc7b0e7b, type: 3}
   SideKick_Whacked: {fileID: 1748107349428898386, guid: 7267da32eb8240c419ba2261d8ab4aff, type: 3}
   MrMaze_Whacked: {fileID: -8956493574126292876, guid: 34b4a00d0351f294d8af373ef38667e3, type: 3}
-  showDuration: 1.15
+  showDuration: 0.2
   visibleDuration: 1
   minHideTime: 0.75
-  maxHideTime: 3
+  maxHideTime: 1
+  hittableThreshold: 0.7
   MrMazePoints: 20
   SideKickPoints: 10
   popUpHeight: 1.95

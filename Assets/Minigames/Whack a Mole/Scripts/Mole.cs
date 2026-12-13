@@ -11,10 +11,12 @@ public class Mole : MonoBehaviour
     [SerializeField] private Sprite MrMaze_Whacked;
 
     [Header("Timing & Scoring")]
-    [SerializeField] private float showDuration = 0.5f;
+    [SerializeField] private float showDuration = 0.2f;
     [SerializeField] private float visibleDuration = 1f;
     [SerializeField] private float minHideTime = 0.75f;
     [SerializeField] private float maxHideTime = 3.0f;
+    [Range(0f, 1f)]
+    [SerializeField] private float hittableThreshold = 0.7f;
     [SerializeField] private int MrMazePoints = 20;
     [SerializeField] private int SideKickPoints = 10;
     [SerializeField] private float popUpHeight = 2.5f;
@@ -93,7 +95,14 @@ public class Mole : MonoBehaviour
             float elapsed = 0f;
             while (elapsed < showDuration)
             {
-                transform.localPosition = Vector2.Lerp(start, end, elapsed / showDuration);
+                float progress = elapsed / showDuration;
+                transform.localPosition = Vector2.Lerp(start, end, progress);
+
+                if (progress >= hittableThreshold)
+                {
+                    hittable = true;
+                }
+
                 //Update at max framerate
                 elapsed += Time.deltaTime;
                 yield return null;
@@ -107,15 +116,19 @@ public class Mole : MonoBehaviour
             yield return new WaitForSeconds(visibleDuration);
 
             //Hide the Mole
-            hittable = false;
             elapsed = 0f;
             while (elapsed < showDuration)
             {
-                transform.localPosition = Vector2.Lerp(end, start, elapsed / showDuration);
+                float progress = elapsed / showDuration;
+                transform.localPosition = Vector2.Lerp(end, start, progress);
+
+                hittable = (1f - progress) >= hittableThreshold;
+                
                 //Update at max framerate
                 elapsed += Time.deltaTime;
                 yield return null;
             }
+            hittable = false;
             //Make sure we're exactly back at the start position
             transform.localPosition = start;
 
