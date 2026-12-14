@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using TMPro;
 
 public class Man : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class Man : MonoBehaviour
 
     public Drawing drawcontroll;
     public float speed = 10f;
+    public float time;
+    public TextMeshProUGUI timerText;
 
     bool startMovement = false;
 
@@ -32,6 +35,10 @@ public class Man : MonoBehaviour
 
     private void Update()
     {
+
+        time += Time.deltaTime;
+        timerText.text = time.ToString();
+
         if(startMovement == true)
         {
             UnityEngine.Vector2 curentPosition = positions[moveIndex];
