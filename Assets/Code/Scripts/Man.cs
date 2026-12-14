@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using TMPro;
+using Mono.Cecil.Cil;
 
 public class Man : MonoBehaviour
 {
@@ -38,6 +39,12 @@ public class Man : MonoBehaviour
 
         time += Time.deltaTime;
         timerText.text = time.ToString();
+
+        if (time >= 5)
+        {
+            timerText.text = "5";
+            Debug.Log("Game Over");
+        }
 
         if(startMovement == true)
         {
