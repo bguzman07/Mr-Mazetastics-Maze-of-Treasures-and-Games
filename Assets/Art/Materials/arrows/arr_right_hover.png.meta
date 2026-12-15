@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8a23be487882b17439ad7cc66c731d71
+guid: b8b4b1230ca9e8046b94b185ddc2d49d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2245119210775855274
-    second: maze_layout_0
+      213: -5682397051419207160
+    second: arr_right_hover_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: maze_layout_0
+      name: arr_right_hover_0
       rect:
         serializedVersion: 2
-        x: 49
-        y: 35
-        width: 494
-        height: 407
+        x: 0
+        y: 3
+        width: 64
+        height: 58
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 65fbc4319fbb7d0e0800000000000000
-      internalID: -2245119210775855274
+      spriteID: 80a5e650df11421b0800000000000000
+      internalID: -5682397051419207160
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      maze_layout_0: -2245119210775855274
+      arr_right_hover_0: -5682397051419207160
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

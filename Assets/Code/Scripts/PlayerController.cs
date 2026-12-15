@@ -25,11 +25,14 @@ public class PlayerController : MonoBehaviour
     private GameObject currentMinigame;
     private bool gameActive = false;
 
+    private Health health;
+
     void Start()
     {
         moveAction.Enable();
         // makes movePoint have no parent
         movePoint.parent = null;
+        health = FindAnyObjectByType<Health>();
     }
 
     // Update is called once per frame
@@ -97,6 +100,7 @@ public class PlayerController : MonoBehaviour
         else
         {
             Debug.Log("Player lost the minigame!");
+            health.TakeDamage();
         }
 
         // Destroy the minigame clone
