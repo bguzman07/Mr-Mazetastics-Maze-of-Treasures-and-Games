@@ -1,7 +1,8 @@
+using Mono.Cecil.Cil;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
-using TMPro;
-using Mono.Cecil.Cil;
+using UnityPipeline.Microsoft.CodeAnalysis;
 
 public class Man : MonoBehaviour
 {
@@ -16,6 +17,14 @@ public class Man : MonoBehaviour
 
     int moveIndex = 0;
     UnityEngine.Vector3[] positions;
+
+    public MinigameCompletion completion;
+
+    private void Start()
+    {
+        completion = FindAnyObjectByType<MinigameCompletion>();
+    }
+
     private void OnMouseDown()
     {
         drawcontroll.StartLine(transform.position);
@@ -36,17 +45,45 @@ public class Man : MonoBehaviour
 
     private void Update()
     {
-
-        time += Time.deltaTime;
-        timerText.text = time.ToString();
-
+        if (time < 5)
+        {
+            time += Time.deltaTime;
+            timerText.text = time.ToString();
+        }
         if (time >= 5)
         {
+            time = 5;
             timerText.text = "5";
             Debug.Log("Game Over");
+            completion.CompleteMinigame(false);
+            enabled = false;
+            return;
         }
 
-        if(startMovement == true)
+        if (startMovement && positions != null)
+        {
+            if (moveIndex >= positions.Length)
+            {
+                startMovement = false;
+                return;
+            }
+
+            Vector3 currentPosition = positions[moveIndex];
+
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                currentPosition,
+                speed * Time.deltaTime
+            );
+
+            if (Vector3.Distance(transform.position, currentPosition) <= 0.05f)
+            {
+                moveIndex++;
+            }
+        }
+
+        /*
+        if (startMovement == true)
         {
             UnityEngine.Vector2 curentPosition = positions[moveIndex];
             transform.position = UnityEngine.Vector2.MoveTowards(transform.position,curentPosition, speed*Time.deltaTime);
@@ -62,10 +99,12 @@ public class Man : MonoBehaviour
                 startMovement = false;
             }
         }
+        */
     }
 
     private void OnTriggerEnter2D(Collider2D collider)
     {
         Debug.Log("Yes!");
+        completion.CompleteMinigame(true);
     }
 }

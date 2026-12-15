@@ -20,6 +20,8 @@ public class WAM_GameManager : MonoBehaviour
     public event Action<float> OnTimerChanged; //(timeRemaining)
     public event Action<bool> OnRoundEnded; //(didWin)
 
+    private MinigameCompletion completion;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -28,6 +30,7 @@ public class WAM_GameManager : MonoBehaviour
             return;
         }
         Instance = this;
+        completion = FindAnyObjectByType<MinigameCompletion>();
         ResetRound();
     }
 
@@ -72,5 +75,10 @@ public class WAM_GameManager : MonoBehaviour
         IsRoundOver = true;
         DidWin = Score >= targetScore;
         OnRoundEnded?.Invoke(DidWin);
+
+        if (completion != null)
+        {
+            completion.CompleteMinigame(DidWin);
+        }
     }
 }

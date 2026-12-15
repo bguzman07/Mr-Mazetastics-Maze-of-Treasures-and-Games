@@ -9,13 +9,13 @@ public class SliderTimer : MonoBehaviour
     private bool timerActive = false;
     public UnityEngine.UI.Slider timerSlider;
     public TMP_Text text;
-    private PlayerController player;
+    public MinigameCompletion completion;
 
     void Start()
     {
         timerActive = true;
         timerSlider.maxValue = timerLength;
-        player = FindAnyObjectByType<PlayerController>();
+        completion = FindAnyObjectByType<MinigameCompletion>();
     }
 
     // Update is called once per frame
@@ -36,7 +36,7 @@ public class SliderTimer : MonoBehaviour
                 timerActive = false;
                 timerSlider.value = 0;
                 text.text = "TIMES UP!";
-                player.OnMinigameFinished(false);
+                completion.CompleteMinigame(false);
             }
         }
     }

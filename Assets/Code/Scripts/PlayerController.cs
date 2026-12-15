@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using Unity.VectorGraphics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
@@ -20,19 +22,23 @@ public class PlayerController : MonoBehaviour
     public LayerMask whatStopsMovement;
     private bool isMovingHorizontal = false;
 
-    // minigame prefabs
-    public List<GameObject> minigamePrefabs;
-    private GameObject currentMinigame;
-    private bool gameActive = false;
+    // minigames
+    private List<string> minigameScenes = new List<string>
+    {
+        "CookieGame",
+        "TEMP_DrawingGame",
+        "WhackAMole_Scene"
+    };
+    public bool gameActive = false;
 
-    private Health health;
+    private MinigameManager minigameManager;
 
     void Start()
     {
         moveAction.Enable();
         // makes movePoint have no parent
         movePoint.parent = null;
-        health = FindAnyObjectByType<Health>();
+        minigameManager = FindAnyObjectByType<MinigameManager>();
     }
 
     // Update is called once per frame
@@ -81,30 +87,15 @@ public class PlayerController : MonoBehaviour
     // Starts a random minigame from the prefab list
     void RandomMinigame()
     {
-        if (minigamePrefabs.Count == 0) return;
+        if (minigameScenes.Count == 0) return;
 
+        Debug.Log("Minigame started");
         gameActive = true;
-        int randomIndex = Random.Range(0, minigamePrefabs.Count);
-        GameObject selectedPrefab = minigamePrefabs[randomIndex];
+        int randomIndex = Random.Range(0, minigameScenes.Count);
+        string selectedMinigame = minigameScenes[randomIndex];
 
-        currentMinigame = Instantiate(minigamePrefabs[randomIndex]);
-    }
+        Debug.Log("Selected minigame: " + selectedMinigame);
 
-    // Is called from the minigame prefab scripts when the player wins or loses and ends the minigame
-    public void OnMinigameFinished(bool playerWon)
-    {
-        if (playerWon)
-        {
-            Debug.Log("Player won the minigame!");
-        }
-        else
-        {
-            Debug.Log("Player lost the minigame!");
-            health.TakeDamage();
-        }
-
-        // Destroy the minigame clone
-        Destroy(currentMinigame);
-        gameActive = false;
+        minigameManager.StartMinigame(selectedMinigame);
     }
 }

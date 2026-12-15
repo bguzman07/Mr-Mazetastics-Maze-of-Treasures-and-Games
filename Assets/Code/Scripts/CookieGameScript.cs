@@ -6,11 +6,11 @@ public class CookieGameScript : MonoBehaviour
 {
     public int clicks = 0;
     public TMP_Text cookieText;
-    private PlayerController player;
+    public MinigameCompletion completion;
 
     void Start()
     {
-        player = FindAnyObjectByType<PlayerController>();
+        completion = FindAnyObjectByType<MinigameCompletion>();
     }
 
     // Update is called once per frame
@@ -26,7 +26,7 @@ public class CookieGameScript : MonoBehaviour
         cookieText.text = clicks.ToString();
         if (clicks >= 20)
         {
-            player.OnMinigameFinished(true);
+            completion.CompleteMinigame(true);
         }
     }
 }

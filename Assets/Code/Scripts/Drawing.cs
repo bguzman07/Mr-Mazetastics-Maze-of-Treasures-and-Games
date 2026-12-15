@@ -11,6 +11,8 @@ public class Drawing : MonoBehaviour
     [SerializeField,Range(0.1f,2f)]
     private float width;
 
+    public Camera drawingCamera;
+
     private void Start()
     {
         line = GetComponent<LineRenderer>();
@@ -29,7 +31,14 @@ public class Drawing : MonoBehaviour
     {
         if(Mouse.current.leftButton.isPressed)
         {
-            UnityEngine.Vector3 currentPosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            //UnityEngine.Vector3 currentPosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            UnityEngine.Vector3 mousePosition = Mouse.current.position.ReadValue();
+
+            mousePosition.z = Mathf.Abs(drawingCamera.transform.position.z);
+
+            UnityEngine.Vector3 currentPosition = drawingCamera.ScreenToWorldPoint(mousePosition);
+            currentPosition.z = 0f;
+
             currentPosition.z = 0f;
 
             if (UnityEngine.Vector3.Distance(currentPosition, previousPosition) > minDistance)
